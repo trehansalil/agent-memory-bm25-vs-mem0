@@ -1,0 +1,7 @@
+numpy
+bm25s==0.3.18
+rank_bm25
+mem0ai[nlp]==2.2.1
+fastembed==0.10.0
+qdrant-client==1.21.0
+pytest
