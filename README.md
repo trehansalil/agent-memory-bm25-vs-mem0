@@ -25,5 +25,5 @@ Machine: Linux, 4 CPU, 7.7 GB RAM, Python 3.12. Versions are pinned in experimen
 - Hybrid and Mem0 timings reuse cached embeddings and exclude embedding time.
 - One seed, one embedder (BAAI/bge-small-en-v1.5), 60 questions.
 
-Blog post: URL added after publication.
+Blog post: https://www.saliltrehan.com/post/agent-memory-bm25-vs-mem0
 LongMemEval is MIT licensed (Di Wu et al.); data is downloaded, not redistributed here.

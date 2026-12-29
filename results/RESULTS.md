@@ -33,7 +33,13 @@ Turn-level t10 is the weak spot. All per-type numbers below are S split, turn re
 
 ## Timing (condition matters)
 
-Median seconds per question, S split, about 500 turns: BM25 turn 0.046, FTS5 0.014, hybrid 0.080 (embeddings cached, so excludes embedding time), Mem0 22.6 (embeddings cached, includes qdrant ingest and search), dense 129 (cold embedding on 4 CPUs). Do not compare the cached rows with the cold dense row as like for like. Padded 500 sessions: BM25 session 0.85, BM25 turn 0.59, FTS5 0.21.
+Median seconds per question, S split, about 500 turns: BM25 turn 0.046, FTS5 0.014, hybrid 0.080 (embeddings cached, so excludes embedding time), Mem0 22.6 (embeddings cached, includes qdrant ingest and search), dense 129 (cold embedding on 4 CPUs). Do not compare the cached rows with the cold dense row as like for like. Padded 500 sessions medians are listed in the E0 evidence section above, in seconds.
+
+## E0 smoke test evidence (Mem0 entity store)
+
+E0 smoke test (experiments/e0_mem0_smoke.py): add() of 3 raw messages with infer=False, then search(). The dog-name turn ranked first (score 0.38) and the Mem0 entity store was empty afterwards, so the entity boost (weight 0.5 in the source) had nothing to act on. Also, the Mem0 BM25 slot was active on 60 of 60 questions in the E1 run (bm25_slot true in every row). LongMemEval LICENSE: MIT, confirmed from the repo LICENSE file (V8 closed).
+
+Padded-run median seconds per question (not recall): BM25 session 0.853, BM25 turn 0.585, FTS5 0.212.
 
 ## What this does NOT show
 
